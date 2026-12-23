@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geschützter Bereich</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.login {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 20px #0002;
+}
+input, button {
+    padding: 12px;
+    margin: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+button {
+    background: #1a73e8;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="login">
+    <h1>🔒 Geschützter Bereich</h1>
+    <p>Bitte gib das Passwort ein.</p>
+
+    <form onsubmit="pruefen(); return false;">
+        <input type="password" id="passwort"
+               placeholder="Passwort" required>
+        <button type="submit">Anmelden</button>
+    </form>
+
+    <p id="meldung" style="color:red"></p>
+</div>
+
+<script>
+function pruefen() {
+    if (document.getElementById("passwort").value === "Familienarchiv") {
+        window.location.href = "https://sites.google.com/view/intern2026accessfamilie";
+    } else {
+        document.getElementById("meldung").textContent =
+            "Falsches Passwort!";
+    }
+}
+</script>
+
+</body>
+</html>
